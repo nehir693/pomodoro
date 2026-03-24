@@ -1,0 +1,3 @@
+# Static site: publish the folder that contains index.html (this directory).
+[build]
+  publish = "."

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunset">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Flow Pomodoro</title>
+    <meta
+      name="description"
+      content="Modern Pomodoro timer with custom durations, cycles, themes, and animated progress ring."
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body data-mode="work">
+    <main class="app">
+      <section class="card controls-card" aria-label="Timer settings">
+        <h1>Focus Flow</h1>
+        <p class="subtitle">A modern Pomodoro timer for deep work.</p>
+
+        <div class="inputs-grid">
+          <label class="input-group">
+            <span>Work (min)</span>
+            <input
+              id="workDuration"
+              type="number"
+              min="1"
+              max="300"
+              value="25"
+              aria-label="Work duration in minutes"
+            />
+          </label>
+
+          <label class="input-group">
+            <span>Break (min)</span>
+            <input
+              id="breakDuration"
+              type="number"
+              min="1"
+              max="60"
+              value="5"
+              aria-label="Break duration in minutes"
+            />
+          </label>
+
+          <label class="input-group">
+            <span>Cycles</span>
+            <input
+              id="cycles"
+              type="number"
+              min="1"
+              max="20"
+              value="4"
+              aria-label="Number of cycles"
+            />
+          </label>
+        </div>
+
+        <div class="themes" aria-label="Theme selector">
+          <button class="theme-btn active" data-theme="sunset" type="button">
+            Sunset
+          </button>
+          <button class="theme-btn" data-theme="ocean" type="button">Ocean</button>
+          <button class="theme-btn" data-theme="forest" type="button">
+            Forest
+          </button>
+          <button class="theme-btn" data-theme="violet" type="button">
+            Violet
+          </button>
+        </div>
+
+        <div class="actions">
+          <button id="startBtn" class="action-btn primary" type="button">Start</button>
+          <button id="pauseBtn" class="action-btn" type="button">Pause</button>
+          <button id="resetBtn" class="action-btn danger" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="card timer-card" aria-live="polite" aria-label="Timer display">
+        <div class="status-top">
+          <p id="modeLabel" class="mode-label">Work Session</p>
+          <p id="cycleLabel" class="cycle-label">Cycle 1/4</p>
+        </div>
+
+        <div class="ring-wrap">
+          <svg
+            class="progress-ring"
+            viewBox="0 0 240 240"
+            role="img"
+            aria-label="Circular timer progress"
+          >
+            <circle class="ring-bg" cx="120" cy="120" r="100"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="120" cy="120" r="100"></circle>
+          </svg>
+          <div class="timer-center">
+            <p id="timeDisplay" class="time-display">25:00</p>
+            <p id="phaseHint" class="phase-hint">Stay focused</p>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div>
+            <span>Work</span>
+            <strong id="workPreview">25 min</strong>
+          </div>
+          <div>
+            <span>Break</span>
+            <strong id="breakPreview">5 min</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
